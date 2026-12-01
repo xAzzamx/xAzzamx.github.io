@@ -15,22 +15,95 @@ ThemeEngine.register("terminal", function(root){
   var screen = E.h("div", "term-screen");
   var prompt = E.h("p", "term-prompt");
   var out = E.h("div", "term-out");
-  function setPrompt(){
-    prompt.textContent = "";
-    prompt.appendChild(document.createTextNode("azzam@portfolio:~$ "));
-    var typed = E.h("span", "term-typed", cmd);
-    prompt.appendChild(typed);
-    if (!reduce){
-      typed.textContent = "";
-      var i = 0;
-      var timer = setInterval(function(){
-        i++; typed.textContent = cmd.slice(0, i);
-        if (i >= cmd.length) clearInterval(timer);
-      }, 28);
+  var fxTimer = null;
+  var cmdsDone = false;
+  var GLYPH_EN = "abcdefghijklmnopqrstuvwxyz";
+  var GLYPH_ENU = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  var GLYPH_AR = "ابتثجحخدذرزسشصضطظعغفقكلمنهوي";
+  function stopFx(){ if (fxTimer){ clearInterval(fxTimer); fxTimer = null; } }
+  function graphemes(str){
+    try {
+      if (window.Intl && Intl.Segmenter) {
+        return Array.from(new Intl.Segmenter(undefined, {granularity:"grapheme"}).segment(str), function(part){ return part.segment; });
+      }
+    } catch (err) {}
+    return Array.from(str);
+  }
+  function scramble(ch){
+    var pool = GLYPH_EN;
+    if (/[\u0600-\u06FF]/.test(ch)) pool = GLYPH_AR;
+    else if (/[A-Z]/.test(ch)) pool = GLYPH_ENU;
+    var pick = pool.charAt(Math.floor(Math.random() * pool.length));
+    return pick === ch.charAt(0) ? pool.charAt((pool.indexOf(pick) + 3) % pool.length) : pick;
+  }
+  function arm(el){
+    var real = el.textContent;
+    if (!real || !/[A-Za-z\u0600-\u06FF]/.test(real)) return null;
+    var chars = graphemes(real);
+    var wrap = document.createElement("span");
+    wrap.className = "term-decrypt";
+    var hold = document.createElement("span");
+    hold.className = "term-hold";
+    hold.textContent = real;
+    hold.setAttribute("aria-hidden", "true");
+    var ghost = document.createElement("span");
+    ghost.className = "term-ghost";
+    ghost.setAttribute("aria-hidden", "true");
+    var sr = document.createElement("span");
+    sr.className = "term-sr";
+    sr.textContent = real;
+    wrap.appendChild(hold);
+    wrap.appendChild(ghost);
+    wrap.appendChild(sr);
+    el.textContent = "";
+    el.appendChild(wrap);
+    return {el:el, ghost:ghost, real:real, chars:chars};
+  }
+  function visible(el){
+    if (el.classList.contains("l-en")) return !E.isAr();
+    if (el.classList.contains("l-ar")) return E.isAr();
+    return true;
+  }
+  function collect(includeCmds){
+    var nodes = [];
+    var sel = ".term-prompt, .term-line, .term-out h2, .term-go .l-en, .term-go .l-ar, .term-row h3 .l-en, .term-row h3 .l-ar, .term-screen form button .l-en, .term-screen form button .l-ar";
+    if (includeCmds) sel += ", .term-cmd .l-en, .term-cmd .l-ar";
+    root.querySelectorAll(sel).forEach(function(el){ if (visible(el)) nodes.push(el); });
+    return nodes;
+  }
+  function play(nodes){
+    stopFx();
+    if (reduce) return;
+    var jobs = [];
+    nodes.forEach(function(el){ var job = arm(el); if (job) jobs.push(job); });
+    if (!jobs.length) return;
+    var start = Date.now();
+    var dur = 1500;
+    function tick(){
+      if (!root.isConnected){ stopFx(); return; }
+      var t = Math.min(1, (Date.now() - start) / dur);
+      var i, j, s, ch, n;
+      for (i = 0; i < jobs.length; i++){
+        if (t >= 1){ jobs[i].el.textContent = jobs[i].real; continue; }
+        n = Math.floor(t * jobs[i].chars.length);
+        s = "";
+        for (j = 0; j < jobs[i].chars.length; j++){
+          ch = jobs[i].chars[j];
+          s += (j < n || !/[A-Za-z\u0600-\u06FF]/.test(ch)) ? ch : scramble(ch);
+        }
+        jobs[i].ghost.textContent = s;
+      }
+      if (t >= 1) stopFx();
     }
+    tick();
+    fxTimer = setInterval(tick, 50);
+  }
+  function setPrompt(){
+    prompt.textContent = "azzam@portfolio:~$ " + cmd;
   }
   function line(text){ return E.h("p", "term-line", text); }
   function show(){
+    stopFx();
     out.textContent = "";
     setPrompt();
     if (cmd === "whoami"){
@@ -81,6 +154,9 @@ ThemeEngine.register("terminal", function(root){
       out.appendChild(line(E.t(S.contactNote)));
       out.appendChild(E.form());
     }
+    var withCmds = !cmdsDone;
+    cmdsDone = true;
+    play(collect(withCmds));
   }
   cmds.forEach(function(c){
     var b = E.h("button", "term-cmd");
