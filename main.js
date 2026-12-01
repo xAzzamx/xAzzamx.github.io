@@ -48,7 +48,11 @@
   document.querySelectorAll(".year").forEach(function(y){ y.textContent = new Date().getFullYear(); });
 
   // Style switcher. Classic is the absence of data-style, so the current design stays untouched.
-  var STYLE_OK = {classic:1, terminal:1, aurora:1, brutal:1, synth:1, editorial:1, blueprint:1, bento:1, win95:1, room:1, manga:1, aero:1, clay:1, film:1};
+  // Hidden from the Styles menu; theme files stay in themes/.
+  // To show one again, add its id here, add it back to the head script ok map
+  // in index.html and certificates.html, and uncomment its menu item.
+  // Hidden: brutal (Neo Brutal), bento (Dashboard), room (3D Room), clay (Clay), film (Film Strip), manga (Manga).
+  var STYLE_OK = {classic:1, terminal:1, aurora:1, synth:1, editorial:1, blueprint:1, win95:1, aero:1};
   var THEME_JS = {terminal:1, aurora:1, brutal:1, synth:1, editorial:1, blueprint:1, bento:1, win95:1, room:1, manga:1, aero:1, clay:1, film:1};
   var ASSET = "v=20261201";
   var BOOT_BG = {
