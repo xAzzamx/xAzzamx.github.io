@@ -21,6 +21,7 @@ html[lang=ar] .l-en,html:not([lang=ar]) .l-ar{display:none!important}
 a{color:var(--clay-d);text-decoration:none}a:hover{color:var(--clay)}
 img{max-width:100%;display:block}
 .skip{position:absolute;left:-999px;inset-inline-start:-999px;top:8px;background:var(--clay);color:#fff;padding:8px 14px;border-radius:10px;z-index:400}.skip:focus{left:8px;inset-inline-start:8px}
+html[dir=rtl] .skip{left:auto;right:-999px}html[dir=rtl] .skip:focus{left:auto;right:8px}
 :focus-visible{outline:2.5px solid var(--clay);outline-offset:3px;border-radius:10px}
 .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
 h1,h2,h3{margin:0;color:var(--ink);font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
