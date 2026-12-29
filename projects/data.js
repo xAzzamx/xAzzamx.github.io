@@ -99,6 +99,78 @@ window.NEW_PROJECTS = [
     ]
   },
   {
+    id: "qudurat",
+    size: "wide",
+    status: "live",
+    href: "../qudurat/",
+    name: { en: "Qudurat for Graduates", ar: "قدرات الجامعيين" },
+    blurb: {
+      en: "Practice for the graduate general aptitude test.",
+      ar: "تدريب على اختبار القدرات العامة للجامعيين."
+    },
+    about: {
+      en: "Original practice questions for verbal, quantitative, critical thinking, figures, and logic. Timed mocks, review, and progress stay on the device.",
+      ar: "أسئلة تدريب أصلية للفظي والكمي والتفكير الناقد والأشكال والمنطق. المحاكاة الموقوتة والمراجعة والتقدم تبقى على الجهاز."
+    },
+    features: {
+      en: ["Practice by topic", "Timed mocks", "Works offline"],
+      ar: ["تدريب حسب الموضوع", "محاكاة موقوتة", "يعمل دون اتصال"]
+    },
+    shots: [
+      { src: "shots/qudurat-home.webp", alt: { en: "Qudurat for Graduates home screen", ar: "الشاشة الرئيسية لقدرات الجامعيين" } },
+      { src: "shots/qudurat-practice.webp", alt: { en: "Practice topics for the graduate aptitude test", ar: "موضوعات التدريب لاختبار القدرات للجامعيين" } },
+      { src: "shots/qudurat-question.webp", alt: { en: "A practice question with its explanation", ar: "سؤال تدريب مع شرح الإجابة" } }
+    ]
+  },
+  {
+    id: "sakinah",
+    size: "wide",
+    status: "live",
+    href: "../sakinah/",
+    name: { en: "Sakinah", ar: "سكينة" },
+    blurb: {
+      en: "A calm study timer with tasks, ambient sound, and prayer-aware breaks.",
+      ar: "مؤقت مذاكرة هادئ مع مهام وأصوات محيط واستراحات مرتبطة بالصلاة."
+    },
+    about: {
+      en: "Focus sessions, a task list, ambient sounds, and breaks tied to prayer times. Prayer times are calculated on the device.",
+      ar: "جلسات تركيز وقائمة مهام وأصوات محيط واستراحات مرتبطة بمواقيت الصلاة. تُحسب المواقيت على الجهاز."
+    },
+    features: {
+      en: ["Study timer", "Ambient sound", "Prayer-aware breaks"],
+      ar: ["مؤقت مذاكرة", "أصوات محيط", "استراحات مرتبطة بالصلاة"]
+    },
+    shots: [
+      { src: "shots/sakinah-home.webp", alt: { en: "Sakinah study timer", ar: "مؤقت المذاكرة في سكينة" } },
+      { src: "shots/sakinah-tasks.webp", alt: { en: "Sakinah study task list", ar: "قائمة مهام المذاكرة في سكينة" } },
+      { src: "shots/sakinah-sounds.webp", alt: { en: "Sakinah ambient sounds", ar: "أصوات المحيط في سكينة" } }
+    ]
+  },
+  {
+    id: "midad",
+    size: "wide",
+    status: "live",
+    href: "../midad/",
+    name: { en: "Midad", ar: "مداد" },
+    blurb: {
+      en: "An Arabic and English typing speed test.",
+      ar: "اختبار سرعة كتابة بالعربية والإنجليزية."
+    },
+    about: {
+      en: "Timed, word, and quote tests with live speed, accuracy, a results chart, and a key heatmap. Results stay on the device.",
+      ar: "اختبارات بالوقت والكلمات والاقتباس، مع السرعة والدقة ومخطط للنتيجة وخريطة للمفاتيح. النتائج تبقى على الجهاز."
+    },
+    features: {
+      en: ["Arabic and English", "Live speed", "Results on the device"],
+      ar: ["العربية والإنجليزية", "سرعة مباشرة", "نتائج على الجهاز"]
+    },
+    shots: [
+      { src: "shots/midad-home.webp", alt: { en: "Midad typing test", ar: "اختبار الكتابة في مداد" } },
+      { src: "shots/midad-typing.webp", alt: { en: "A Midad test in progress", ar: "اختبار مداد أثناء الكتابة" } },
+      { src: "shots/midad-results.webp", alt: { en: "Midad results with a key heatmap", ar: "نتيجة مداد مع خريطة المفاتيح" } }
+    ]
+  },
+  {
     id: "saha",
     size: "soon",
     status: "soon",
