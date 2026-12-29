@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07141c">
+  <meta name="description" content="كلمة اليوم لعبة تخمين يومية بالعربية. خمّن الكلمة في ست محاولات، والعب بلا إنترنت بعد أول زيارة.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="كلمة اليوم">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>كلمة اليوم</title>
+  <meta property="og:title" content="كلمة اليوم">
+  <meta property="og:description" content="لعبة تخمين يومية بالعربية. خمّن الكلمة في ست محاولات.">
+  <meta property="og:image" content="https://xazzamx.github.io/kalimat/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="fonts/aref-ruqaa-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/reem-kufi.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="pattern" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="lantern-glow lantern-glow-a" aria-hidden="true"></div>
+  <div class="lantern-glow lantern-glow-b" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="top-actions">
+        <button class="icon-btn" id="btn-help" type="button" aria-label="طريقة اللعب">؟</button>
+        <button class="icon-btn" id="btn-stats" type="button" aria-label="الإحصائيات">▣</button>
+      </div>
+      <div class="brand">
+        <p class="brand-kicker">ليلة الحروف</p>
+        <h1>كلمة اليوم</h1>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btn-theme" type="button" aria-label="تبديل المظهر">☀</button>
+        <button class="icon-btn" id="btn-about" type="button" aria-label="عن اللعبة">i</button>
+      </div>
+    </header>
+
+    <div class="mode-row" role="tablist" aria-label="وضع اللعب">
+      <button class="mode-tab is-active" id="mode-daily" type="button" role="tab" aria-selected="true">كلمة اليوم</button>
+      <button class="mode-tab" id="mode-practice" type="button" role="tab" aria-selected="false">تدريب حر</button>
+    </div>
+
+    <p class="status-line" id="status-line">اللغز رقم <span id="puzzle-no">١</span></p>
+
+    <main class="board-wrap">
+      <div class="board" id="board" aria-label="لوحة التخمين"></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <section class="keyboard" id="keyboard" aria-label="لوحة المفاتيح العربية"></section>
+
+    <footer class="foot">
+      <button class="text-link" id="btn-result" type="button" hidden>عرض النتيجة</button>
+      <p>من صنع عزام الزهراني</p>
+    </footer>
+  </div>
+
+  <div class="overlay" id="overlay" hidden></div>
+
+  <section class="sheet" id="sheet-help" hidden role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <button class="sheet-close" type="button" data-close aria-label="إغلاق">×</button>
+    <p class="eyebrow">كيف تلعب</p>
+    <h2 id="help-title">خمّن الكلمة في ست محاولات</h2>
+    <ol class="help-list">
+      <li>اكتب كلمة عربية من خمسة حروف ثم اضغط إدخال.</li>
+      <li>كل تخمين يجب أن يكون كلمة موجودة في القاموس.</li>
+      <li>بعد كل محاولة تتلوّن المربعات.</li>
+    </ol>
+    <div class="legend">
+      <div class="legend-row"><span class="mini-tile is-correct">م</span><p><strong>ذهبي:</strong> الحرف في مكانه الصحيح.</p></div>
+      <div class="legend-row"><span class="mini-tile is-present">د</span><p><strong>فيروزي:</strong> الحرف موجود في الكلمة، لكن في مكان آخر.</p></div>
+      <div class="legend-row"><span class="mini-tile is-absent">س</span><p><strong>رمادي:</strong> الحرف غير موجود في الكلمة.</p></div>
+    </div>
+    <div class="note-card">
+      <p>اللعبة متسامحة مع الكتابة: الهمزة على الألف لا تغيّر النتيجة، و<strong>أ إ آ ا</strong> تُعامل كحرف واحد. كذلك <strong>ى</strong> و<strong>ي</strong>، و<strong>ة</strong> و<strong>ه</strong> في آخر الكلمة. الشكل الصحيح يظهر عند كشف الكلمة.</p>
+    </div>
+    <p class="help-foot">كلمة جديدة كل يوم عند منتصف الليل بتوقيت الرياض. التدريب الحر بلا حدود.</p>
+    <button class="btn btn-primary" type="button" data-close>هيا نلعب</button>
+  </section>
+
+  <section class="sheet" id="sheet-stats" hidden role="dialog" aria-modal="true" aria-labelledby="stats-title">
+    <button class="sheet-close" type="button" data-close aria-label="إغلاق">×</button>
+    <p class="eyebrow">أرقامك</p>
+    <h2 id="stats-title">الإحصائيات</h2>
+    <div class="stat-grid" id="stat-grid"></div>
+    <h3 class="subhead">توزيع المحاولات</h3>
+    <div class="dist" id="dist"></div>
+    <p class="countdown" id="countdown"></p>
+    <button class="btn btn-primary" id="btn-share-stats" type="button">مشاركة النتيجة</button>
+  </section>
+
+  <section class="sheet" id="sheet-result" hidden role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <button class="sheet-close" type="button" data-close aria-label="إغلاق">×</button>
+    <p class="eyebrow" id="result-sticker">النتيجة</p>
+    <h2 id="result-title">أحسنت</h2>
+    <p class="result-word" id="result-word"></p>
+    <p class="result-meaning" id="result-meaning"></p>
+    <p class="result-en" id="result-en"></p>
+    <div class="result-actions">
+      <button class="btn btn-primary" id="btn-share" type="button">مشاركة</button>
+      <button class="btn btn-ghost" id="btn-again" type="button">كلمة جديدة</button>
+    </div>
+    <p class="countdown" id="result-countdown"></p>
+  </section>
+
+  <section class="sheet" id="sheet-about" hidden role="dialog" aria-modal="true" aria-labelledby="about-title">
+    <button class="sheet-close" type="button" data-close aria-label="إغلاق">×</button>
+    <p class="eyebrow">عن اللعبة</p>
+    <h2 id="about-title">كلمة اليوم</h2>
+    <p>لعبة تخمين يومية بالعربية، مجانية وتعمل على الجوال. بعد أول فتح يمكن اللعب بلا إنترنت.</p>
+    <div class="about-card">
+      <p class="about-label">صنعها</p>
+      <p class="about-name">عزام الزهراني</p>
+      <a class="about-link" href="https://xazzamx.github.io" target="_blank" rel="noopener noreferrer">xazzamx.github.io</a>
+    </div>
+    <p class="fineprint">قائمة الكلمات من مشروع Nirah Digital بترخيص CC BY 4.0. الخطوط من Google Fonts بترخيص SIL Open Font License. خلفية النقش من صورة Islamic Art Interior على Lummi، ويُسمح باستخدامها وفق ترخيص Lummi.</p>
+    <button class="btn btn-primary" type="button" data-close>إغلاق</button>
+  </section>
+
+  <script src="js/words.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
