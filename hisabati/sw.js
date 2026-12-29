@@ -1,4 +1,4 @@
-const CACHE = "hisabati-v3";
+const CACHE = "hisabati-v6";
 const CACHE_PREFIX = "hisabati-";
 
 self.addEventListener("install", (event) => {

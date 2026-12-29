@@ -93,9 +93,9 @@ window.NEW_PROJECTS = [
       ar: ["حاسبات سعودية وعالمية", "ساعة الرياض", "مواقيت الصلاة"]
     },
     shots: [
-      { src: "shots/hisabati-home.webp", alt: { en: "Hisabati home with calculators", ar: "الصفحة الرئيسية لحاسبتي" } },
-      { src: "shots/hisabati-clock.webp", alt: { en: "Riyadh clock and prayer times", ar: "ساعة الرياض ومواقيت الصلاة" } },
-      { src: "shots/hisabati-vat.webp", alt: { en: "VAT calculator", ar: "حاسبة ضريبة القيمة المضافة" } }
+      { src: "shots/hisabati-home.webp?v=20261229c", alt: { en: "Hisabati home with calculators", ar: "الصفحة الرئيسية لحاسبتي" } },
+      { src: "shots/hisabati-clock.webp?v=20261229c", alt: { en: "Riyadh clock and prayer times", ar: "ساعة الرياض ومواقيت الصلاة" } },
+      { src: "shots/hisabati-vat.webp?v=20261229c", alt: { en: "VAT calculator", ar: "حاسبة ضريبة القيمة المضافة" } }
     ]
   },
   {

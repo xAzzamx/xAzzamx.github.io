@@ -1,8 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect width="128" height="128" fill="#f4f4f1"/>
-  <rect x="14" y="14" width="100" height="100" fill="none" stroke="#1b1b19" stroke-width="2"/>
-  <circle cx="64" cy="64" r="34" fill="none" stroke="#1b1b19" stroke-width="2"/>
-  <line x1="64" y1="64" x2="64" y2="36" stroke="#0d7a4a" stroke-width="2"/>
-  <line x1="64" y1="64" x2="82" y2="72" stroke="#1b1b19" stroke-width="2"/>
-  <circle cx="64" cy="64" r="3" fill="#0d7a4a"/>
+  <rect width="128" height="128" rx="32" fill="#f3ede3"/>
+  <rect x="34" y="22" width="60" height="84" rx="18" fill="#f4ddd0"/>
+  <rect x="44" y="34" width="40" height="16" rx="6" fill="#fff8f1"/>
+  <circle cx="52" cy="66" r="5" fill="#8a5a3b"/>
+  <circle cx="64" cy="66" r="5" fill="#8a5a3b"/>
+  <circle cx="76" cy="66" r="5" fill="#c9845a"/>
+  <circle cx="52" cy="82" r="5" fill="#8a5a3b"/>
+  <circle cx="64" cy="82" r="5" fill="#c9845a"/>
+  <circle cx="76" cy="82" r="5" fill="#8a5a3b"/>
 </svg>
