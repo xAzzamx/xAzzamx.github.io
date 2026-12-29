@@ -55,6 +55,14 @@
   var STYLE_OK = {classic:1, terminal:1, aurora:1, synth:1, editorial:1, blueprint:1, win95:1, aero:1};
   var THEME_JS = {terminal:1, aurora:1, brutal:1, synth:1, editorial:1, blueprint:1, bento:1, win95:1, room:1, manga:1, aero:1, clay:1, film:1};
   var ASSET = "v=20261201";
+  var ROOT = (function(){
+    var scripts = document.getElementsByTagName("script");
+    for (var i = 0; i < scripts.length; i++) {
+      var src = scripts[i].getAttribute("src") || "";
+      if (src.indexOf("main.js") !== -1) return src.replace(/main\.js.*$/, "");
+    }
+    return "";
+  })();
   var BOOT_BG = {
     terminal:{light:"#f0f8f1",dark:"#061308"},
     aurora:{light:"#e5eaff",dark:"#100e24"},
@@ -76,7 +84,7 @@
     return (BOOT_BG[id] && BOOT_BG[id][mode]) || "#111";
   }
   function bootRule(id){
-    return 'html[data-style="' + id + '"] body{background:' + bootColor(id) + '}html[data-style] main,html[data-style] footer,html[data-style] #menu,html[data-style] .menu-btn{display:none!important}';
+    return 'html[data-style="' + id + '"] body{background:' + bootColor(id) + '}html[data-style] main,html[data-style] footer,html[data-style] .new-projects-wrap,html[data-style] #menu,html[data-style] .menu-btn{display:none!important}';
   }
   var styleBtn = document.getElementById("style-btn");
   var styleMenu = document.getElementById("style-menu");
@@ -106,7 +114,7 @@
   }
   function ensureThemeCss(id){
     var link = document.getElementById("theme-css");
-    var href = "themes/" + id + ".css?" + ASSET;
+    var href = ROOT + "themes/" + id + ".css?" + ASSET;
     if (!link){
       link = document.createElement("link");
       link.rel = "stylesheet";
@@ -119,8 +127,8 @@
   function loadThemeJs(id){
     if (!THEME_JS[id]) return;
     var gen = ++themeLoadGen;
-    var urls = ["themes/fields.js","themes/content.js","themes/engine.js","themes/" + id + ".js"];
-    if (!window.CERT_CATALOG) urls.unshift("certs/catalog.js");
+    var urls = [ROOT + "themes/fields.js", ROOT + "themes/content.js", ROOT + "themes/engine.js", ROOT + "themes/" + id + ".js"];
+    if (!window.CERT_CATALOG) urls.unshift(ROOT + "certs/catalog.js");
     function step(i){
       if (gen !== themeLoadGen) return;
       if (i >= urls.length) return;

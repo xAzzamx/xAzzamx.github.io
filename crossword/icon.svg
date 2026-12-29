@@ -1,0 +1,10 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#1F6BFF"/>
+  <rect x="78" y="78" width="150" height="150" rx="28" fill="#FFF8EE" stroke="#1C1712" stroke-width="14"/>
+  <rect x="284" y="78" width="150" height="150" rx="28" fill="#FFD84A" stroke="#1C1712" stroke-width="14"/>
+  <rect x="78" y="284" width="150" height="150" rx="28" fill="#FF8A2A" stroke="#1C1712" stroke-width="14"/>
+  <rect x="284" y="284" width="150" height="150" rx="28" fill="#FFF8EE" stroke="#1C1712" stroke-width="14"/>
+  <text x="153" y="180" text-anchor="middle" font-size="78" font-family="DejaVu Sans" fill="#1C1712">ك</text>
+  <text x="359" y="386" text-anchor="middle" font-size="78" font-family="DejaVu Sans" fill="#1C1712">م</text>
+</svg>

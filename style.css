@@ -231,6 +231,10 @@ html[dir=rtl] .cv-tile .qr{transform:rotate(2deg)}
 .cv-tile .qr:hover{transform:rotate(0) scale(1.03)}
 .cv-tile .qr img{width:100%;height:auto}
 .cv-tile .cap{margin:14px 0 12px;font-size:.9rem;color:var(--mut)}
+.new-projects-wrap{margin:0;padding:0 20px 6px;text-align:center}
+.new-projects-btn{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:4px 12px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--mut);font-size:.78rem;font-weight:600;letter-spacing:0}
+.new-projects-btn:hover{color:var(--ink);border-color:var(--ink);background:var(--sand)}
+html[lang=ar] .new-projects-btn{font-size:.84rem}
 footer{color:var(--mut);font-size:.88rem;padding:14px 0 44px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 /* lightbox */
