@@ -1,4 +1,4 @@
-const CACHE = "azzam-ai-lab-v4";
+const CACHE = "azzam-ai-lab-v7";
 const CACHE_PREFIX = "azzam-ai-lab-";
 const MODEL_HOSTS = [
   "huggingface.co",
@@ -64,7 +64,10 @@ self.addEventListener("fetch", (event) => {
         || url.pathname.startsWith(base + "tesseract/")
         || url.pathname.startsWith(base + "tessdata/")
         || url.pathname.startsWith(base + "fonts/")
-        || url.pathname.startsWith(base + "media/");
+        || url.pathname.startsWith(base + "media/")
+        || url.pathname.startsWith(base + "models/")
+        || url.pathname.startsWith(base + "mediapipe/")
+        || url.pathname.startsWith(base + "__cursor/assets/");
 
       if (cached && cacheFirst) return cached;
 

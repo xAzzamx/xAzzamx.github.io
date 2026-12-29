@@ -10,15 +10,17 @@ window.NEW_PROJECTS = [
       ar: "أدوات ذكاء اصطناعي تعمل على جهازك، وتبقي الصور والصوت والنصوص عليه."
     },
     about: {
-      en: "A dark glass lab of practical tools. Background removal, plant checks, text reading, voice notes, live captions, and PDF cards all run locally. A handwriting recognizer for digits and letters, MNIST-style, is joining the lab as the seventh tool.",
-      ar: "مختبر داكن بأدوات عملية. إزالة الخلفية وفحص النبات وقراءة النص والمذكرات الصوتية والترجمة الفورية وبطاقات PDF تعمل محليًا. وينضم إلى المختبر كأداة سابعة متعرّف على خط اليد للأرقام والحروف بأسلوب MNIST."
+      en: "A dark glass lab of practical tools. Background removal, plant checks, text reading, voice notes, live captions, and PDF cards all run locally. The handwriting reader recognizes digits, English letters, and Arabic letters. The animal detector compares four on-device models on the same photo.",
+      ar: "مختبر داكن بأدوات عملية. إزالة الخلفية وفحص النبات وقراءة النص والمذكرات الصوتية والترجمة الفورية وبطاقات PDF تعمل محليًا. قارئ الخط يتعرّف على الأرقام والحروف الإنجليزية والعربية. وكاشف الحيوانات يقارن أربعة نماذج على الجهاز في الصورة نفسها."
     },
     features: {
-      en: ["Runs on the device", "Arabic and English", "Handwriting recognizer coming into the lab"],
-      ar: ["يعمل على الجهاز", "العربية والإنجليزية", "متعرّف خط اليد ينضم إلى المختبر"]
+      en: ["Runs on the device", "Handwriting reader", "Multi-model animal detector"],
+      ar: ["يعمل على الجهاز", "قارئ الخط", "كاشف حيوانات متعدد النماذج"]
     },
     shots: [
       { src: "shots/ailab-home.webp", alt: { en: "Azzam AI Lab home screen", ar: "الشاشة الرئيسية لمختبر عزام" } },
+      { src: "shots/ailab-draw.webp", alt: { en: "Handwriting reader for digits and letters", ar: "قارئ الخط للأرقام والحروف" } },
+      { src: "shots/ailab-animals.webp", alt: { en: "Multi-model animal detector", ar: "كاشف الحيوانات متعدد النماذج" } },
       { src: "shots/ailab-bg.webp", alt: { en: "Background remover tool", ar: "أداة إزالة الخلفية" } },
       { src: "shots/ailab-plant.webp", alt: { en: "Plant disease detector", ar: "أداة كشف أمراض النبات" } },
       { src: "shots/ailab-ocr.webp", alt: { en: "Image text reader", ar: "قارئ النصوص من الصورة" } }
